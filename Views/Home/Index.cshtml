@@ -1,0 +1,77 @@
+﻿@model Minecraft.Models.HomeViewModel
+
+<h1>📌 Tất cả dữ liệu từ Database</h1>
+
+<hr />
+
+<h2>Game Modes</h2>
+<ul>
+@foreach (var g in Model.GameModes)
+{
+    <li>@g.GameModeId - @g.Name - @g.Description</li>
+}
+</ul>
+
+<h2>Items</h2>
+<ul>
+@foreach (var i in Model.Items)
+{
+    <li>@i.ItemId - @i.Name - @i.Price</li>
+}
+</ul>
+
+<h2>Monsters</h2>
+<ul>
+@foreach (var m in Model.Monsters)
+{
+    <li>@m.MonsterId - @m.Name - HP: @m.HP</li>
+}
+</ul>
+
+<h2>Monster Kills</h2>
+<ul>
+@foreach (var mk in Model.MonsterKills)
+{
+    <li>@mk.MonsterKillId - Player @mk.PlayerId killed Monster @mk.MonsterId (x @mk.Quantity)</li>
+}
+</ul>
+
+<h2>Players</h2>
+<ul>
+@foreach (var p in Model.Players)
+{
+    <li>@p.PlayerId - @p.Email - EXP: @p.Experience</li>
+}
+</ul>
+
+<h2>Player Quests</h2>
+<ul>
+@foreach (var pq in Model.PlayerQuests)
+{
+    <li>@pq.PlayerQuestId - Player: @pq.PlayerId - Quest: @pq.QuestId</li>
+}
+</ul>
+
+<h2>Purchases</h2>
+<ul>
+@foreach (var pc in Model.Purchases)
+{
+    <li>@pc.PurchaseId - Player: @pc.PlayerId - Item: @pc.ItemId</li>
+}
+</ul>
+
+<h2>Quests</h2>
+<ul>
+@foreach (var q in Model.Quests)
+{
+    <li>@q.QuestId - @q.Name - Reward: @q.Reward</li>
+}
+</ul>
+
+<h2>Vehicles</h2>
+<ul>
+@foreach (var v in Model.Vehicles)
+{
+    <li>@v.VehicleId - @v.Name - Speed: @v.Speed</li>
+}
+</ul>
