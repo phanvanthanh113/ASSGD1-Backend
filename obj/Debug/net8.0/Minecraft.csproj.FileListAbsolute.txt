@@ -128,3 +128,4 @@ D:\ps\NOBITA\NOBITA\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
 D:\ps\NOBITA\NOBITA\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
 D:\ps\NOBITA\NOBITA\obj\Debug\net8.0\staticwebassets.build.json.cache
 D:\ps\NOBITA\NOBITA\obj\Debug\net8.0\swae.build.ex.cache
+D:\ps\NOBITA\NOBITA\obj\Debug\net8.0\Minecraft.sourcelink.json

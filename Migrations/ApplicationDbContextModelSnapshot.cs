@@ -287,7 +287,12 @@ namespace Minecraft.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("VehicleId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("PlayerId");
+
+                    b.HasIndex("VehicleId");
 
                     b.ToTable("Players");
 
@@ -612,6 +617,15 @@ namespace Minecraft.Migrations
                     b.Navigation("Monster");
 
                     b.Navigation("Player");
+                });
+
+            modelBuilder.Entity("Minecraft.Models.Player", b =>
+                {
+                    b.HasOne("Minecraft.Models.Vehicle", "Vehicle")
+                        .WithMany()
+                        .HasForeignKey("VehicleId");
+
+                    b.Navigation("Vehicle");
                 });
 #pragma warning restore 612, 618
         }

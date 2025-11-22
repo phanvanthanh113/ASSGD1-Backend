@@ -8,5 +8,8 @@
         public int Experience { get; set; }
         public int Health { get; set; }
         public int GameModeId { get; set; }
+        public int? VehicleId { get; set; }
+        public Vehicle? Vehicle { get; set; }
+
     }
 }

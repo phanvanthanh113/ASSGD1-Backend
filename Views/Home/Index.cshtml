@@ -1,77 +1,204 @@
 ﻿@model Minecraft.Models.HomeViewModel
 
-<h1>📌 Tất cả dữ liệu từ Database</h1>
-
+<h1 class="text-center">Tất cả dữ liệu từ Database</h1>
 <hr />
 
+<!-- GAME MODES -->
 <h2>Game Modes</h2>
-<ul>
-@foreach (var g in Model.GameModes)
-{
-    <li>@g.GameModeId - @g.Name - @g.Description</li>
-}
-</ul>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Mô tả</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var g in Model.GameModes)
+        {
+            <tr>
+                <td>@g.GameModeId</td>
+                <td>@g.Name</td>
+                <td>@g.Description</td>
+            </tr>
+        }
+    </tbody>
+</table>
 
+<!-- ITEMS -->
 <h2>Items</h2>
-<ul>
-@foreach (var i in Model.Items)
-{
-    <li>@i.ItemId - @i.Name - @i.Price</li>
-}
-</ul>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Giá</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var i in Model.Items)
+        {
+            <tr>
+                <td>@i.ItemId</td>
+                <td>@i.Name</td>
+                <td>@i.Price</td>
+            </tr>
+        }
+    </tbody>
+</table>
 
+<!-- MONSTERS -->
 <h2>Monsters</h2>
-<ul>
-@foreach (var m in Model.Monsters)
-{
-    <li>@m.MonsterId - @m.Name - HP: @m.HP</li>
-}
-</ul>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>HP</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model.Monsters)
+        {
+            <tr>
+                <td>@m.MonsterId</td>
+                <td>@m.Name</td>
+                <td>@m.HP</td>
+            </tr>
+        }
+    </tbody>
+</table>
 
+<!-- MONSTER KILLS -->
 <h2>Monster Kills</h2>
-<ul>
-@foreach (var mk in Model.MonsterKills)
-{
-    <li>@mk.MonsterKillId - Player @mk.PlayerId killed Monster @mk.MonsterId (x @mk.Quantity)</li>
-}
-</ul>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Player</th>
+            <th>Monster</th>
+            <th>Số lượng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var mk in Model.MonsterKills)
+        {
+            <tr>
+                <td>@mk.MonsterKillId</td>
+                <td>@mk.PlayerId</td>
+                <td>@mk.MonsterId</td>
+                <td>@mk.Quantity</td>
+            </tr>
+        }
+    </tbody>
+</table>
 
+<!-- PLAYERS -->
 <h2>Players</h2>
-<ul>
-@foreach (var p in Model.Players)
-{
-    <li>@p.PlayerId - @p.Email - EXP: @p.Experience</li>
-}
-</ul>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>EXP</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model.Players)
+        {
+            <tr>
+                <td>@p.PlayerId</td>
+                <td>@p.Email</td>
+                <td>@p.Experience</td>
+            </tr>
+        }
+    </tbody>
+</table>
 
+<!-- PLAYER QUESTS -->
 <h2>Player Quests</h2>
-<ul>
-@foreach (var pq in Model.PlayerQuests)
-{
-    <li>@pq.PlayerQuestId - Player: @pq.PlayerId - Quest: @pq.QuestId</li>
-}
-</ul>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Player</th>
+            <th>Quest</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var pq in Model.PlayerQuests)
+        {
+            <tr>
+                <td>@pq.PlayerQuestId</td>
+                <td>@pq.PlayerId</td>
+                <td>@pq.QuestId</td>
+            </tr>
+        }
+    </tbody>
+</table>
 
+<!-- PURCHASES -->
 <h2>Purchases</h2>
-<ul>
-@foreach (var pc in Model.Purchases)
-{
-    <li>@pc.PurchaseId - Player: @pc.PlayerId - Item: @pc.ItemId</li>
-}
-</ul>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Player</th>
+            <th>Item</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var pc in Model.Purchases)
+        {
+            <tr>
+                <td>@pc.PurchaseId</td>
+                <td>@pc.PlayerId</td>
+                <td>@pc.ItemId</td>
+            </tr>
+        }
+    </tbody>
+</table>
 
+<!-- QUESTS -->
 <h2>Quests</h2>
-<ul>
-@foreach (var q in Model.Quests)
-{
-    <li>@q.QuestId - @q.Name - Reward: @q.Reward</li>
-}
-</ul>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Phần thưởng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var q in Model.Quests)
+        {
+            <tr>
+                <td>@q.QuestId</td>
+                <td>@q.Name</td>
+                <td>@q.Reward</td>
+            </tr>
+        }
+    </tbody>
+</table>
 
+<!-- VEHICLES -->
 <h2>Vehicles</h2>
-<ul>
-@foreach (var v in Model.Vehicles)
-{
-    <li>@v.VehicleId - @v.Name - Speed: @v.Speed</li>
-}
-</ul>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Tốc độ</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model.Vehicles)
+        {
+            <tr>
+                <td>@v.VehicleId</td>
+                <td>@v.Name</td>
+                <td>@v.Speed</td>
+            </tr>
+        }
+    </tbody>
+</table>
